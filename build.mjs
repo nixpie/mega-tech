@@ -33,7 +33,7 @@ function fixText(t, plain) {
     .replace(/(^|[\s(>„"])([aiouwzAIOUWZ]) (?=\S)/g, `$1$2${NB}`);                  // spójniki jednoliterowe
   if (plain) return t;                                                             // <title>, <option>, <textarea>: tylko tekst
   return t
-    .replace(/\b((?:UDRP|GDP|GB|SDCS|WMS|PPH)-\d)\b/g, (m) => nw(m))               // oznaczenia modeli się nie łamią
+    .replace(/\b((?:UDRP|GDP|GB|SDCS|WMS|PPH)-\d|Mega-Tech)\b/g, (m) => nw(m))     // oznaczenia modeli i nazwa firmy się nie łamią
     .replace(/(\d{1,2}:\d{2}–\d{1,2}:\d{2}|\d+(?:,\d+)?–\d+(?:,\d+)?)/g, (m) => nw(m)); // zakresy: 6–8, 08:00–16:00
 }
 function typo(html) {
@@ -58,20 +58,39 @@ try {
 } catch {
   console.warn('! esbuild niezainstalowany – CSS/JS zostaną skopiowane bez minifikacji (npm install).');
 }
-async function asset(file, loader) {
+async function asset(file, loader, define = {}) {
   const src = await readFile(path.join(SRC, 'assets', file), 'utf8');
   const out = esbuild
-    ? (await esbuild.transform(src, { loader, minify: true, target: loader === 'js' ? 'es2019' : ['chrome90', 'safari14', 'firefox90'] })).code
+    ? (await esbuild.transform(src, { loader, minify: true, define, target: loader === 'js' ? 'es2019' : ['chrome90', 'safari14', 'firefox90'] })).code
     : src;
   await writeFile(path.join(OUT, 'assets', file), out);
   return createHash('sha1').update(out).digest('hex').slice(0, 8);
+}
+// „5 filarów”: story.js + GSAP + ScrollTrigger w jednym pliku ESM z hashem w nazwie.
+// Strona ładuje go dopiero na komputerach z dozwolonym ruchem (patrz main.js); bez esbuilda sekcja zostaje statyczna.
+async function storyBundle() {
+  if (!esbuild) return '';
+  const r = await esbuild.build({
+    entryPoints: [path.join(SRC, 'assets', 'story.js')],
+    bundle: true, minify: true, format: 'esm', target: ['chrome90', 'safari14', 'firefox90'],
+    write: false, legalComments: 'eof', logLevel: 'warning',
+  });
+  const code = r.outputFiles[0].text;
+  const file = `story.${createHash('sha1').update(code).digest('hex').slice(0, 8)}.js`;
+  await writeFile(path.join(OUT, 'assets', file), code);
+  return file;
 }
 
 // ───────────────────────────── budowanie
 await rm(OUT, { recursive: true, force: true });
 await mkdir(path.join(OUT, 'assets'), { recursive: true });
 await cp(path.join(SRC, 'public'), OUT, { recursive: true });
-const v = { css: await asset('main.css', 'css'), js: await asset('main.js', 'js') };
+const storyFile = await storyBundle();
+const v = {
+  css: await asset('main.css', 'css'),
+  js: await asset('main.js', 'js', storyFile ? { __STORY_FILE__: JSON.stringify(storyFile) } : {}),
+  story: storyFile,
+};
 
 const pages = [home, udrp1, steel, contact];
 function makeCtx(page) {
@@ -144,7 +163,7 @@ for (const f of htmlFiles) {
 }
 
 const size = (await walk(OUT)).reduce(async (a, f) => (await a) + (await stat(f)).size, Promise.resolve(0));
-console.log(`Zbudowano ${htmlFiles.length} stron → docs/  (${(((await size) / 1024) | 0)} KB)  | css ${v.css} js ${v.js} | tryb: ${site.preview ? 'PODGLĄD (noindex)' : 'PRODUKCJA (index)'} | ${site.url}`);
+console.log(`Zbudowano ${htmlFiles.length} stron → docs/  (${(((await size) / 1024) | 0)} KB)  | css ${v.css} js ${v.js} story ${v.story || '-'} | tryb: ${site.preview ? 'PODGLĄD (noindex)' : 'PRODUKCJA (index)'} | ${site.url}`);
 if (problems.length) {
   console.error('\nPROBLEMY:\n - ' + problems.join('\n - '));
   process.exit(1);

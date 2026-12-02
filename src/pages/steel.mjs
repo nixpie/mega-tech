@@ -23,12 +23,11 @@ const product = (ctx, m, i) => {
     }
   </div>
   <div class="product__copy reveal">
-    <p class="eyebrow">${m.tag}</p>
     <h3 class="product__title" id="${m.id}-h"><span class="product__code">${m.code}</span><span class="sr-only">: </span><span class="product__name">${m.title}</span></h3>
     <dl class="product__stats">
       ${m.specs.map(([k, v]) => `<div class="${hasNumber(v) ? '' : 'is-text'}"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
     </dl>
-    ${readMore('Opis', `<p>${m.text}</p>`, 'product__more')}
+    ${readMore('Opis', `<p class="product__tag">${m.tag}</p><p>${m.text}</p>`, 'product__more')}
     <div class="btn-row">
       ${btn('#quote', m.cta, { attrs: `data-prefill="${m.code}"` })}
     </div>
@@ -50,7 +49,6 @@ export default {
     return `
 <section class="page-hero" aria-labelledby="steel-title">
   <div class="container container--narrow page-hero__inner">
-    <p class="eyebrow reveal">${t.hero.eyebrow}</p>
     <h1 class="page-hero__title reveal" id="steel-title">${t.hero.title}</h1>
     <div class="reveal">${leadHtml(t.hero.lead)}</div>
     <div class="btn-row btn-row--center reveal">
@@ -81,9 +79,8 @@ export default {
 
 <section class="section" aria-labelledby="custom-h">
   <div class="container container--wide">
-    <div class="custom reveal">
+    <div class="custom">
       <div class="custom__copy">
-        <p class="eyebrow">${t.custom.eyebrow}</p>
         <h2 class="h2" id="custom-h">${t.custom.title}</h2>
         ${leadHtml(t.custom.lead)}
         <ul class="custom__list">

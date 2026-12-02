@@ -1,6 +1,5 @@
-import { icon } from '../lib/h.mjs';
 import { site, mapsLink } from '../data/site.mjs';
-import { contact as t, footer as footerText } from '../data/content.mjs';
+import { contact as t } from '../data/content.mjs';
 import { business, breadcrumbs } from '../data/jsonld.mjs';
 import { btn, mapFacade, quoteForm, leadHtml } from '../components/parts.mjs';
 
@@ -14,7 +13,6 @@ export default {
     return `
 <section class="page-hero" aria-labelledby="contact-title">
   <div class="container container--narrow page-hero__inner">
-    <p class="eyebrow reveal">${t.hero.eyebrow}</p>
     <h1 class="page-hero__title reveal" id="contact-title">${t.hero.title}</h1>
     <div class="reveal">${leadHtml(t.hero.lead)}</div>
     <div class="btn-row btn-row--center reveal">
@@ -28,7 +26,6 @@ export default {
   <div class="container container--wide">
     <div class="facts-grid">
       <div class="fact reveal">
-        <span class="fact__icon">${icon('pin')}</span>
         <h2>Dane rejestrowe i adres zakładu</h2>
         <address>
           <strong>${site.legalName}</strong><br>
@@ -37,16 +34,14 @@ export default {
         <p class="muted">NIP: ${site.nip} • Rok założenia: ${site.founded}</p>
       </div>
       <div class="fact reveal" style="--d:80ms">
-        <span class="fact__icon">${icon('phone')}</span>
         <h2>Kontakt telefoniczny i e-mail</h2>
         <p><a href="tel:${site.phoneHref}">${site.phone}</a><br><a href="mailto:${site.email}">${site.email}</a></p>
         <p class="muted"><a href="${site.youtube}" target="_blank" rel="noopener noreferrer">YouTube @megatech3332</a></p>
       </div>
       <div class="fact reveal" style="--d:160ms">
-        <span class="fact__icon">${icon('clock')}</span>
         <h2>Godziny pracy i obsługa eksportu</h2>
         <p>Poniedziałek–Piątek: 08:00–16:00</p>
-        <p class="muted">${t.hoursNote} ${footerText.contactNote}</p>
+        <p class="muted">${t.hoursNote}</p>
       </div>
     </div>
   </div>
@@ -56,7 +51,7 @@ export default {
   <div class="container container--wide contact-split">
     <div class="contact-split__map reveal">
       <h2 class="h3" id="map-h">${t.mapTitle}</h2>
-      <p class="mono muted">GPS: ${site.geo.lat}, ${site.geo.lng}</p>
+      <p class="muted map__gps">GPS: ${site.geo.lat}, ${site.geo.lng}</p>
       ${mapFacade(t.mapTitle)}
       <p>${btn(mapsLink, 'Otwórz dojazd w Google Maps', { kind: 'ghost', ext: true, ico: 'external' })}</p>
     </div>

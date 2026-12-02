@@ -31,7 +31,6 @@ export const home = {
   description:
     'Stanowisko UDRP-1 do regeneracji półpalet Düsseldorf (DHP 800×600×170 mm): hydrauliczny docisk, ruchomy stół 25 mm, nitownica 60 mm, Siemens LOGO! PLC. Producent z Polski, dostawa UE. Wycena w 24h.',
   hero: {
-    eyebrow: 'Flagowe urządzenie Mega-Tech • Produkcja w Pile od 1999 r.',
     name: 'UDRP-1',
     sub: 'Regeneracja półpalet Düsseldorf (DHP 800×600)',
     moreLabel: 'Opis urządzenia',
@@ -42,11 +41,10 @@ export const home = {
       'Zgodność z dyrektywą maszynową CE 2006/42/EC i przemysłowym przekaźnikiem bezpieczeństwa (PLe / SIL 3 / Kat. 4)',
     ],
     facts: '3×400 V • 6,55 kW • Siemens LOGO! TDE • ~800 kg • CE 2006/42',
-    trust: 'Doświadczenie: od 1999 r. • Zakład produkcyjny: Piła, Polska • Automatyka: Siemens LOGO! PLC • Bezpieczeństwo: CE 2006/42/EC',
   },
   pillarsHead: {
     title: '5 kluczowych filarów konstrukcji UDRP-1',
-    lead: 'Zaprojektowane pod realną ergonomię pracy jednego operatora przy regeneracji półpalet przemysłowych.',
+    lead: 'Stanowisko jest zaprojektowane do pracy jednego operatora.',
   },
   pillars: [
     {
@@ -87,52 +85,48 @@ export const home = {
     },
   ],
   segmentsHead: {
-    title: 'Dla jakich zakładów powstało stanowisko UDRP-1?',
-    lead: 'Maszyna odpowiada na codzienne potrzeby firm pracujących w obrocie półpaletami Düsseldorf.',
+    title: 'Dla kogo jest UDRP-1',
   },
   segments: [
     {
-      icon: 'tool',
       title: 'Skupy i serwisy palet',
       text: 'Standaryzacja procesu naprawy półpalet DHP z powtarzalnym zaciskiem hydraulicznym i zintegrowanym nitowaniem na jednym stanowisku.',
     },
     {
-      icon: 'recycle',
       title: 'Zakłady recyklingu palet',
       text: 'Sprawny demontaż uszkodzonych klocków lub desek oraz bezpieczne przygotowanie palet do ponownego wprowadzenia do obiegu.',
     },
     {
-      icon: 'truck',
       title: 'Logistyka, magazyny i przemysł',
       text: 'Własne zaplecze regeneracji dla sieci dystrybucyjnych, logistyki magazynowej i zakładów produkcyjnych korzystających z palet Düsseldorf.',
     },
   ],
   specs: {
-    eyebrow: 'UDRP-1 • DTR 2026',
     title: 'Sprawdź pełną specyfikację DTR 2026',
     lead: {
-      head: 'Udostępniamy rzetelne dane z tabliczki znamionowej i dokumentacji techniczno-ruchowej 2026.',
-      rest: 'Zasilanie 3×400 V, moc 6,55 kW, gabaryty ~1120 × 1050 × 2020 mm, poziom hałasu ≤ 70 dB oraz 2 gniazda serwisowe 230 V. Pełna specyfikacja i widoki stanowiska UDRP-1 na osobnej stronie.',
+      head: 'Dane z tabliczki znamionowej i dokumentacji techniczno-ruchowej 2026.',
+      rest: 'Pełna specyfikacja i widoki stanowiska UDRP-1 są na osobnej stronie.',
     },
-    stats: [
-      ['3×400', 'V', 'Zasilanie'],
-      ['6,55', 'kW', 'Moc znamionowa'],
-      ['≤ 70', 'dB', 'Poziom hałasu (LAmax)'],
-      ['2×', '230 V', 'Gniazda serwisowe'],
+    rows: [
+      ['Zasilanie', '3×400 V'],
+      ['Moc znamionowa', '6,55 kW'],
+      ['Poziom hałasu (LAmax)', '≤ 70 dB'],
+      ['Gniazda serwisowe', '2× 230 V'],
+      ['Gabaryty', '~1120 × 1050 × 2020 mm'],
+      ['Masa', '~800 kg'],
     ],
-    dims: ['~1120 × 1050 × 2020 mm', '~800 kg'],
+    cadAlt: 'Rysunek techniczny stanowiska UDRP-1, widok z przodu',
   },
   cta: {
-    eyebrow: 'Mega-Tech Sławomir Trojanowski • 1999',
     title: 'Potrzebujesz oferty na UDRP-1 lub maszynę specjalną?',
     lead: {
       head: 'Porozmawiaj bezpośrednio z konstruktorem i producentem w Pile.',
-      rest: 'Od 1999 roku dostarczamy sprawdzone maszyny dla zakładów w Polsce i Europie.',
+      rest: 'Od 1999 roku budujemy maszyny dla zakładów w Polsce i Europie.',
     },
   },
   steelHead: {
     title: 'Pozostała oferta: obróbka stali i prasy',
-    lead: 'Obok naszej flagowej linii maszyn do regeneracji palet produkujemy sprawdzone maszyny do gięcia, skręcania i fakturowania stali oraz prasy hydrauliczne na zamówienie.',
+    lead: 'Obok flagowej linii maszyn do regeneracji palet produkujemy maszyny do gięcia, skręcania i fakturowania stali oraz prasy hydrauliczne na zamówienie.',
     link: 'Zobacz wszystkie maszyny do stali',
   },
 };
@@ -208,7 +202,7 @@ export const machines = [
     text: 'Ciężka walcarka przemysłowa do nadawania faktury płaskownikom oraz prętom okrągłym i kwadratowym. Sztywna rama o masie 750 kg gwarantuje równomierny nacisk na całej długości roboczej.',
     specs: [
       ['Maks. przekrój płaskownika', '30 × 10 mm'],
-      ['Zakres prętów kwadratowych/okrągłych', '10–20 mm'],
+      ['Zakres prętów kwadratowych i okrągłych', '10–20 mm'],
       ['Maks. długość elementu', '2500 mm'],
       ['Masa całkowita maszyny', '750 kg'],
     ],
@@ -242,7 +236,6 @@ export const steel = {
   description:
     'Giętarki prętów GDP-1, giętarki rur GB-1, skręcarki SDCS-1, walcarki WMS-1, prasy PPH-1 na zamówienie. Siemens LOGO! PLC, produkcja Polska, dostawa UE. Zapytaj o wycenę.',
   hero: {
-    eyebrow: 'Pozostała oferta produkcyjna • Mega-Tech Piła od 1999 r.',
     title: 'Maszyny do obróbki stali, giętarki, skręcarki i prasy hydrauliczne',
     lead: {
       head: 'Maszyny do plastycznej obróbki prętów, płaskowników i rur.',
@@ -251,15 +244,14 @@ export const steel = {
   },
   catalog: {
     title: 'Katalog maszyn do obróbki stali (5 modeli)',
-    lead: 'Sprawdzone konstrukcje spawane o wysokiej sztywności, budowane w Pile na bazie podzespołów przemysłowych.',
+    lead: 'Konstrukcje spawane o wysokiej sztywności, budowane w Pile na bazie podzespołów przemysłowych.',
   },
   videoHead: 'Film z pracy giętarki GB-1',
   custom: {
-    eyebrow: 'Siemens LOGO! PLC • Piła 1999',
     title: 'Maszyny projektowane na indywidualne zamówienie',
     lead: {
       head: 'Prasy hydrauliczne i urządzenia specjalne ze sterownikami Siemens LOGO! PLC.',
-      rest: 'Od 1999 roku projektujemy i budujemy nie tylko katalogowe giętarki czy stanowiska UDRP-1, ale także dedykowane prasy hydrauliczne i urządzenia specjalne wyposażone w sterowniki Siemens LOGO! PLC.',
+      rest: 'Od 1999 roku projektujemy i budujemy giętarki, stanowiska UDRP-1 oraz prasy hydrauliczne i urządzenia specjalne ze sterownikami Siemens LOGO! PLC.',
     },
     bullets: [
       'Dobór siłowników hydraulicznych i pneumatycznych pod wymagany cykl pracy',
@@ -275,7 +267,6 @@ export const udrp = {
   description:
     'Specyfikacja UDRP-1 DTR 2026: 3×400 V, 6,55 kW, 3×2,2 kW hydraulika, 50/100 bar, skok nitownicy 60 mm, Siemens LOGO!, CE 2006/42/EC, ≤70 dB. Producent Piła, wysyłka DE/FR/NL/BE. Oferta w 24h.',
   hero: {
-    badge: 'Zweryfikowana specyfikacja DTR 2026',
     name: 'UDRP-1',
     sub: 'Stacja naprawy półpalet Düsseldorf (DHP 800×600) DTR 2026',
     lead: {
@@ -292,36 +283,28 @@ export const udrp = {
   },
   benefitsHead: {
     title: 'Korzyści ergonomiczne i techniczne dla operatora',
-    lead: 'Konstrukcja opracowana z myślą o bezpieczeństwie, komforcie pracy oraz niskich kosztach serwisowych.',
   },
   benefits: [
     {
-      icon: 'layers',
       title: 'Prostowanie wsporników i stabilne mocowanie',
       text: 'Hydrauliczne szczęki w pierwszej kolejności prostują wykrzywione wsporniki półpalety Düsseldorf 800 × 600 × 170 mm, a następnie stabilizują i utrzymują paletę podczas nitowania i prac naprawczych.',
     },
     {
-      icon: 'zap',
       title: 'Ergonomia i 2 gniazda 230 V',
       text: 'Hydraulicznie podnoszony stół (skok 25 mm) ustawia paletę na wygodnej wysokości, a dwa gniazda 230 V po prawej stronie umożliwiają podłączenie elektronarzędzi.',
     },
     {
-      icon: 'shield',
       title: 'Bezpieczeństwo CE i cicha praca',
       text: 'Przekaźnik bezpieczeństwa klasy przemysłowej (PLe / SIL 3 / Kat. 4), wyłącznik główny, grzybki E-stop oraz emisja hałasu LAmax ≤ 70 dB zgodnie z 2006/42/EC i 2009/104/EC.',
     },
     {
-      icon: 'wrench',
       title: 'Serwisowalność i komponenty markowe',
       text: 'Standardowe podzespoły Siemens LOGO!, oraz zespół przygotowania powietrza FRL gwarantują łatwy dostęp do części w całej Europie.',
     },
   ],
   galleryHead: {
     title: 'Widoki stanowiska UDRP-1',
-    lead: {
-      head: 'Zewnętrzne ujęcia maszyny ze wszystkich stron.',
-      rest: 'Zewnętrzne ujęcia maszyny ze wszystkich stron oraz główne wymiary gabarytowe do planowania miejsca na hali.',
-    },
+    lead: 'Ujęcia maszyny ze wszystkich stron i główne wymiary do planowania miejsca na hali.',
   },
   studioCaption: 'Ujęcie 3/4 przód: zwarta rama stalowa z zabudową bezpieczeństwa',
   gallery: [
@@ -339,12 +322,12 @@ export const udrp = {
   },
   videoHead: {
     title: 'Zobacz UDRP-1 podczas pracy',
-    lead: 'Materiał wideo prezentujący pracę szczęk hydraulicznych, stołu oraz głowicy nitującej.',
+    lead: 'Film pokazuje pracę szczęk hydraulicznych, stołu i głowicy nitującej.',
     link: 'Otwórz film na YouTube',
   },
   specsHead: {
     title: 'Parametry techniczne UDRP-1 (DTR 2026)',
-    lead: 'Wszystkie wartości pochodzą bezpośrednio z aktualnej dokumentacji techniczno-ruchowej 2026 r.',
+    lead: 'Wszystkie wartości pochodzą z dokumentacji techniczno-ruchowej z 2026 r.',
   },
   specs: [
     {
@@ -382,7 +365,7 @@ export const udrp = {
   ],
   optionsHead: {
     title: 'Opcjonalne wyposażenie dodatkowe',
-    lead: 'Dedykowane wózki transportowo-magazynowe usprawniające logistykę klocków i palet przy stanowisku UDRP-1.',
+    lead: 'Wózki do klocków i palet przy stanowisku UDRP-1.',
   },
   options: [
     {
@@ -398,7 +381,6 @@ export const udrp = {
   ],
   faqHead: {
     title: 'Często zadawane pytania o UDRP-1',
-    lead: 'Najważniejsze informacje o stacji regeneracji półpalet Düsseldorf DHP.',
   },
   faq: [
     [
@@ -434,19 +416,15 @@ export const contact = {
   description:
     'Producent maszyn Mega-Tech: ul. Dębowa 11, 64-920 Piła, NIP 7641561807, tel. +48 512 095 200. Oferty UDRP-1 i maszyn stalowych, dostawa Polska/Niemcy/Benelux/UE. Zadzwoń lub napisz.',
   hero: {
-    eyebrow: 'Bezpośredni kontakt z producentem • Piła, Wielkopolska',
     title: 'Kontakt: Mega-Tech Sławomir Trojanowski',
-    lead: {
-      head: 'Wycena stanowisk UDRP-1, maszyn do obróbki stali i projektów indywidualnych.',
-      rest: 'Zapraszamy do kontaktu w sprawie wyceny stanowisk UDRP-1 do naprawy palet Düsseldorf, maszyn do obróbki stali oraz indywidualnych projektów przemysłowych.',
-    },
+    lead: 'Wycena stanowisk UDRP-1, maszyn do obróbki stali i projektów indywidualnych.',
   },
   mapTitle: 'Lokalizacja zakładu w Pile (ul. Dębowa 11)',
   formHead: {
     title: 'Formularz kontaktowy',
     lead: {
       head: 'Wyślij wiadomość przez formularz kontaktowy lub zadzwoń pod +48 512 095 200.',
-      rest: 'Zapytaj o wycenę UDRP-1 lub maszyny przemysłowej. Wycena i doradztwo techniczne producenta maszyn przemysłowych. Odpowiadamy konkretnie w ciągu 24 h w dni robocze.',
+      rest: 'Zapytaj o wycenę UDRP-1 lub maszyny przemysłowej. Wycena i doradztwo techniczne producenta maszyn przemysłowych. Odpowiadamy w ciągu 24 h w dni robocze.',
     },
   },
   hoursNote: 'Realizujemy dostawy na terenie Polski, Niemiec, krajów Beneluksu oraz całej Unii Europejskiej.',
@@ -455,7 +433,7 @@ export const contact = {
 // ───────────────────────────────────────────── FORMULARZ
 export const form = {
   title: 'Zapytaj o wycenę UDRP-1 lub maszyny przemysłowej',
-  lead: 'Wycena i doradztwo techniczne producenta maszyn przemysłowych. Odpowiadamy konkretnie w ciągu 24 h w dni robocze.',
+  lead: 'Odpowiadamy w ciągu 24 h w dni robocze.',
   subjects: [
     'Wycena stanowiska UDRP-1 (palety Düsseldorf)',
     'UDRP-1 + wózki na klocki DHP / palety Euro',
@@ -468,8 +446,8 @@ export const form = {
 export const quote = {
   title: 'Zamów indywidualną wycenę UDRP-1',
   lead: {
-    head: 'Odpowiadamy konkretnie w ciągu 24 h w dni robocze.',
-    rest: 'Przygotujemy ofertę dopasowaną do potrzeb Twojego zakładu wraz z opcjonalnymi wózkami DHP / Euro i terminem realizacji. Zapytaj o wycenę UDRP-1 lub maszyny przemysłowej: wycena i doradztwo techniczne producenta maszyn przemysłowych.',
+    head: 'Odpowiadamy w ciągu 24 h w dni robocze.',
+    rest: 'Przygotujemy ofertę dopasowaną do Twojego zakładu, z opcjonalnymi wózkami DHP / Euro i terminem realizacji.',
   },
 };
 

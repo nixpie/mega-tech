@@ -5,6 +5,7 @@
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scriptUrl = (document.currentScript && document.currentScript.src) || location.href;
 
   /* ── Nawigacja: cień po przewinięciu + menu mobilne ─────────────────────── */
   const nav = $('[data-nav]');
@@ -135,14 +136,24 @@
     });
   });
 
-  /* ── Nakładki „+” na kartach: Escape / kliknięcie poza kartą zamyka ─────── */
-  const closeMore = (except) => $$('.more[open]').forEach((d) => { if (d !== except) d.open = false; });
-  addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    const open = $('.more[open]');
-    if (open) { open.open = false; const s = $('summary', open); if (s) s.focus(); }
-  });
-  document.addEventListener('click', (e) => { if (!e.target.closest('.more')) closeMore(null); });
+  /* ── „5 filarów”: przypięta sekcja (GSAP) tylko na komputerach z dozwolonym ruchem ──
+     Biblioteka (ok. 45 KB gzip) nie jest pobierana na telefonach, przy prefers-reduced-motion
+     ani przy włączonej oszczędności danych. Wszystko poniżej to ulepszenie: sekcja działa i bez niego. */
+  if ($('[data-story]') && typeof __STORY_FILE__ !== 'undefined') {
+    const wide = matchMedia('(min-width: 960px) and (min-height: 640px)');
+    const saveData = !!(navigator.connection && navigator.connection.saveData);
+    let loaded = false;
+    const loadStory = () => {
+      if (loaded || reduce || saveData || !wide.matches) return;
+      loaded = true;
+      const s = document.createElement('script');
+      s.type = 'module';
+      s.src = new URL(__STORY_FILE__, scriptUrl).href;
+      document.head.appendChild(s);
+    };
+    loadStory();
+    wide.addEventListener('change', loadStory);
+  }
 
   /* ── Formularze: walidacja po polsku + wysyłka (Formspree) ──────────────── */
   const show = (el, kind, msg) => {

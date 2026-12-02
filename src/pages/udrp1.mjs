@@ -2,11 +2,10 @@ import { icon, img, esc, preloadImg } from '../lib/h.mjs';
 import { site } from '../data/site.mjs';
 import { udrp as t, quote } from '../data/content.mjs';
 import { business, breadcrumbs, product, faq, video } from '../data/jsonld.mjs';
-import { secHead, btn, shelf, videoFacade, quoteForm, moreBtn, acc, leadHtml } from '../components/parts.mjs';
+import { secHead, btn, linkArrow, shelf, videoFacade, quoteForm, acc, leadHtml } from '../components/parts.mjs';
 
-const slide = (ctx, [name, alt, cap], i) => `
+const slide = (ctx, [name, alt, cap]) => `
 <figure class="slide">
-  <span class="slide__n">${String(i + 1).padStart(2, '0')}</span>
   <div class="slide__media">${img(ctx, name, { alt, sizes: '(min-width: 700px) 440px, 78vw' })}</div>
   <figcaption>${cap}</figcaption>
 </figure>`;
@@ -53,12 +52,13 @@ export default {
 <section class="hero hero--pdp" id="przeglad" aria-labelledby="pdp-title">
   <div class="hero__glow" aria-hidden="true"></div>
   <div class="container container--wide hero__grid">
-    <div class="hero__copy">
-      <p class="badge">${icon('shield')}<span>${h.badge}</span></p>
-      <h1 id="pdp-title" class="hero__title"><span class="hero__name">${h.name}</span><span class="hero__sub">${h.sub}</span></h1>
-      <div class="hero__cta">
-        ${btn('#quote', 'Zapytaj o wycenę UDRP-1', { size: 'lg' })}
-        ${btn('tel:' + site.phoneHref, 'Zadzwoń: ' + site.phone, { kind: 'ghost', size: 'lg', ico: 'phone' })}
+    <div class="hero__col">
+      <div class="hero__copy">
+        <h1 id="pdp-title" class="hero__title"><span class="hero__name">${h.name}</span><span class="hero__sub">${h.sub}</span></h1>
+        <div class="hero__cta">
+          ${btn('#quote', 'Zapytaj o wycenę UDRP-1', { size: 'lg' })}
+          ${linkArrow('tel:' + site.phoneHref, 'Zadzwoń: ' + site.phone)}
+        </div>
       </div>
       <div class="hero__lead-wrap">${leadHtml(h.lead, 'lead--sm')}</div>
     </div>
@@ -78,20 +78,9 @@ export default {
 
 <section class="section section--alt" aria-labelledby="korzysci-h">
   <div class="container container--wide">
-    ${secHead({ title: t.benefitsHead.title, lead: t.benefitsHead.lead, id: 'korzysci-h' })}
-    <div class="benefits">
-      ${t.benefits
-        .map(
-          (b, i) => `
-      <article class="card card--light card--seg reveal" style="--d:${i * 70}ms">
-        <div class="card__body">
-          <span class="seg__icon">${icon(b.icon)}</span>
-          <h3 class="card__title">${b.title}</h3>
-        </div>
-        ${moreBtn(b.title, `<h3 class="more__title">${b.title}</h3><p>${b.text}</p>`)}
-      </article>`
-        )
-        .join('')}
+    ${secHead({ title: t.benefitsHead.title, id: 'korzysci-h' })}
+    <div class="acc-list acc-grid">
+      ${t.benefits.map((b) => acc(b.title, `<p>${b.text}</p>`)).join('')}
     </div>
   </div>
 </section>
@@ -103,7 +92,7 @@ export default {
       ${img(ctx, 'udrp1-studio', { alt: 'UDRP-1 widok izometryczny 3/4 przód-lewa, ujęcie studyjne', sizes: '(min-width: 1200px) 1120px, 92vw' })}
     </figure>
   </div>
-  ${shelf({ label: 'Galeria zdjęć stanowiska', items: t.gallery.map((g, i) => slide(ctx, g, i)), cls: 'shelf--slides' })}
+  ${shelf({ label: 'Galeria zdjęć stanowiska', items: t.gallery.map((g) => slide(ctx, g)), cls: 'shelf--slides' })}
   <div class="container container--wide">
     <div class="dims reveal">
       <div class="dims__media">${img(ctx, 'udrp1-cad', { alt: t.cad.alt, sizes: '(min-width: 900px) 360px, 70vw' })}</div>
@@ -137,27 +126,15 @@ export default {
 <section class="section section--alt" aria-labelledby="opcje-h">
   <div class="container container--wide">
     ${secHead({ title: t.optionsHead.title, lead: t.optionsHead.lead, id: 'opcje-h' })}
-    <div class="options">
-      ${t.options
-        .map(
-          (o, i) => `
-      <article class="card card--light card--opt reveal" style="--d:${i * 80}ms">
-        <div class="card__body">
-          <span class="seg__icon">${icon('box')}</span>
-          <p class="opt__dims">${o.dims}</p>
-          <h3 class="card__title">${o.title}</h3>
-        </div>
-        ${moreBtn(o.title, `<h3 class="more__title">${o.title}</h3><p>${o.text}</p>`)}
-      </article>`
-        )
-        .join('')}
+    <div class="acc-list acc-grid">
+      ${t.options.map((o) => acc(o.title, `<p>${o.text}</p>`, { meta: o.dims })).join('')}
     </div>
   </div>
 </section>
 
 <section class="section" id="faq" aria-labelledby="faq-h">
   <div class="container container--narrow">
-    ${secHead({ title: t.faqHead.title, lead: t.faqHead.lead, id: 'faq-h' })}
+    ${secHead({ title: t.faqHead.title, id: 'faq-h' })}
     <div class="acc-list reveal">
       ${t.faq.map(([q, a]) => acc(q, `<p>${a}</p>`, { name: 'faq' })).join('')}
     </div>

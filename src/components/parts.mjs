@@ -11,10 +11,9 @@ export const leadHtml = (lead, cls = '') => {
   }`;
 };
 
-/** Nagłówek sekcji: wyśrodkowany (domyślnie) albo do lewej. */
-export const secHead = ({ eyebrow = '', title, lead = '', align = 'center', h = 2, dark = false, id = '' }) => `
+/** Nagłówek sekcji: wyśrodkowany (domyślnie) albo do lewej. Bez nadtytułów: nagłówek niesie się sam. */
+export const secHead = ({ title, lead = '', align = 'center', h = 2, dark = false, id = '' }) => `
 <header class="sec-head sec-head--${align}${dark ? ' on-dark' : ''} reveal">
-  ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ''}
   <h${h} class="h2"${id ? ` id="${id}"` : ''}>${title}</h${h}>
   ${leadHtml(lead)}
 </header>`;
@@ -26,13 +25,6 @@ export const btn = (href, label, { kind = 'primary', size = '', ext = false, att
 export const linkArrow = (href, label, { ext = false, cls = '' } = {}) =>
   `<a class="link-arrow${cls ? ' ' + cls : ''}" href="${href}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}><span>${label}</span>${icon('chevron')}</a>`;
 
-/** „+” w rogu karty: otwiera pełny opis jako nakładkę na karcie (czysty HTML <details>, bez JS). */
-export const moreBtn = (label, body) => `
-<details class="more" name="more">
-  <summary aria-label="Więcej: ${esc(label)}"><span class="more__icon" aria-hidden="true"></span></summary>
-  <div class="more__panel">${body}</div>
-</details>`;
-
 /** Mały, dyskretny link „Opis ▾” rozwijający tekst pod spodem. */
 export const readMore = (summary, body, cls = '') => `
 <details class="readmore${cls ? ' ' + cls : ''}">
@@ -40,10 +32,10 @@ export const readMore = (summary, body, cls = '') => `
   <div class="readmore__body">${body}</div>
 </details>`;
 
-/** Akordeon (FAQ, parametry techniczne). */
-export const acc = (title, body, { name = '', big = false } = {}) => `
+/** Akordeon (FAQ, parametry, korzyści). `meta` to druga, przygaszona linia pod tytułem (np. wymiary). */
+export const acc = (title, body, { name = '', big = false, meta = '' } = {}) => `
 <details class="acc${big ? ' acc--big' : ''}"${name ? ` name="${name}"` : ''}>
-  <summary><span>${title}</span><span class="acc__plus" aria-hidden="true">${icon('plus')}</span></summary>
+  <summary><span class="acc__title">${title}${meta ? `<small>${meta}</small>` : ''}</span><span class="acc__plus" aria-hidden="true">${icon('plus')}</span></summary>
   <div class="acc__body">${body}</div>
 </details>`;
 
