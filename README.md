@@ -89,7 +89,7 @@ Sprawdzone automatycznie w Edge (puppeteer, axe-core, Lighthouse): 40 testów za
 wideo, formularz, ilość tekstu) i 14 testów sekcji „5 filarów” (przypięcie, kolejność kroków, zmiana rozmiaru okna,
 `prefers-reduced-motion`, telefon, bez JS), **0 naruszeń dostępności (WCAG 2.1 AA)** na wszystkich stronach,
 brak poziomego przewijania na 390 / 820 / 1440 px, brak błędów w konsoli i zewnętrznych zapytań przy wejściu.
-Wydajność i dostępność mierzy Lighthouse (symulowany telefon): strona główna 91 punktów wydajności (przed przeglądem 81; TBT 300 ms zamiast 660 ms, 302 KB zamiast 345 KB), strona UDRP-1 83, dostępność i najlepsze praktyki **100** na obu, CLS 0. Wynik SEO (66) jest niższy tylko dlatego, że wersja pokazowa ma celowo `noindex`.
+Wydajność i dostępność mierzy Lighthouse (symulowany telefon): strona główna 91–97 punktów wydajności w dwóch pomiarach (poprzednia wersja: 81; transfer 303 KB zamiast 345 KB), strona UDRP-1 79–83 (jest cięższa: 568 KB), dostępność i najlepsze praktyki **100** na obu, CLS 0. Wyniki wydajności różnią się o kilka punktów między pomiarami. Wynik SEO (66) jest niższy tylko dlatego, że wersja pokazowa ma celowo `noindex`.
 Obsługa `prefers-reduced-motion` (bez ruchu przestrzennego, ale z czytelnymi zmianami stanu), `prefers-reduced-transparency`
 i `prefers-contrast`, nawigacja klawiaturą, polska typografia (twarde spacje po jednoliterowych spójnikach i przed jednostkami).
 
