@@ -20,6 +20,17 @@ oraz maszyny do obróbki stali. Minimalistyczna, w stylu apple.com, szybka i dos
 Cała merytoryka (opisy, parametry techniczne, FAQ, dane rejestrowe) pochodzi z poprzedniej wersji strony.
 Kolory i logo marki zostały zachowane: **czerń** i **błękit `#4AA4C2`** (z logo).
 
+### Zasada minimalizmu
+
+Na wierzchu tylko nagłówek, liczba i zdjęcie. Dłuższe opisy **nie zniknęły, tylko są zwinięte**:
+
+* **„+” w rogu karty** otwiera pełny opis jako nakładkę (czysty HTML `<details>`, działa bez JavaScriptu; Esc zamyka),
+* **„Więcej”** pod zdaniem wprowadzającym rozwija resztę tekstu,
+* **„Opis urządzenia” / „Opis”** w hero i przy maszynach,
+* parametry techniczne i FAQ to akordeony.
+
+Strona główna ma ok. 225 widocznych słów (pełny tekst jest nadal w kodzie, więc widzą go też czytniki ekranu i wyszukiwarki).
+
 ## Jak to jest zbudowane (Jamstack)
 
 Statyczny generator bez frameworka: źródła w `src/`, gotowa strona w `docs/`, którą publikuje GitHub Pages
@@ -60,9 +71,9 @@ npm run build:prod   # tryb produkcyjny (indeksowanie, sitemap, canonical)
 
 ## Jakość
 
-Sprawdzone automatycznie (Edge + axe-core + Lighthouse): brak błędów w konsoli, brak poziomego przewijania
-na 390 / 820 / 1440 px, **0 naruszeń dostępności (WCAG 2.1 AA)** na wszystkich stronach, Lighthouse
-(symulowany telefon): dostępność 100, najlepsze praktyki 100, CLS 0. Obsługa `prefers-reduced-motion`,
+Sprawdzone automatycznie (Edge + axe-core + Lighthouse, 39 testów): brak błędów w konsoli, brak poziomego
+przewijania na 390 / 820 / 1440 px, **0 naruszeń dostępności (WCAG 2.1 AA)** na wszystkich stronach,
+Lighthouse (symulowany telefon): dostępność 100, najlepsze praktyki 100, CLS 0. Obsługa `prefers-reduced-motion`,
 nawigacja klawiaturą, polska typografia (twarde spacje po jednoliterowych spójnikach i przed jednostkami).
 
 ## Zmiany względem poprzedniej wersji
