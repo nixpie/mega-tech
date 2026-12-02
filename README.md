@@ -91,10 +91,11 @@ Sprawdzone automatycznie (puppeteer, Playwright, axe-core, Lighthouse) w **Edge 
 15 testów regresji (kotwice, 320 px, tryb wysokiego kontrastu, cele dotyku, awaria skryptu, klawiatura),
 **0 naruszeń dostępności (WCAG 2.1 AA)** na wszystkich stronach, brak poziomego przewijania od 320 do 2560 px,
 brak błędów w konsoli i zewnętrznych zapytań przy wejściu. Przypięta sekcja mieści się w oknach od 960×640 do 2560×1440.
-Wydajność i dostępność mierzy Lighthouse (symulowany telefon): strona główna 86–97 punktów wydajności w czterech pomiarach
-(poprzednia wersja: 81; transfer 303 KB zamiast 345 KB), strona UDRP-1 79–83 (jest cięższa: 568 KB), dostępność i najlepsze praktyki **100**
-na obu, CLS 0. Wyniki wydajności różnią się o kilka punktów między pomiarami. Wynik SEO (66) jest niższy tylko dlatego, że wersja
-pokazowa ma celowo `noindex`; po przełączeniu na wersję produkcyjną (`PREVIEW=0`) Lighthouse SEO wynosi 100.
+Wydajność i dostępność mierzy Lighthouse (symulowany telefon). Wynik wydajności waha się o kilkanaście punktów między pomiarami,
+więc porównałem starą i nową wersję strony głównej trzema pomiarami na przemian: **mediana 84 dla poprzedniej wersji i 85 dla obecnej
+(bez istotnej różnicy)**, za to transfer jest o 12% mniejszy (303 KB zamiast 345 KB). Strona UDRP-1 daje 78–83 (jest cięższa: 568 KB).
+Dostępność i najlepsze praktyki mają **100** na obu stronach, CLS 0. Wynik SEO (66) jest niższy tylko dlatego, że wersja pokazowa
+ma celowo `noindex`; po przełączeniu na wersję produkcyjną (`PREVIEW=0`) Lighthouse SEO wynosi 100.
 Dostępność wykracza poza testy automatyczne: `prefers-reduced-motion` (bez ruchu przestrzennego, ale z czytelnymi zmianami stanu),
 `prefers-reduced-transparency`, `prefers-contrast`, **tryb wymuszonych kolorów (Windows High Contrast)** z widocznym logo i przyciskami,
 cele dotyku min. 24 px (przełączniki „Opis” i „Więcej” mają obszar kliknięcia 44 px), nawigacja klawiaturą bez utraty fokusu,
