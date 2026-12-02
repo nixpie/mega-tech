@@ -135,6 +135,15 @@
     });
   });
 
+  /* ── Nakładki „+” na kartach: Escape / kliknięcie poza kartą zamyka ─────── */
+  const closeMore = (except) => $$('.more[open]').forEach((d) => { if (d !== except) d.open = false; });
+  addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const open = $('.more[open]');
+    if (open) { open.open = false; const s = $('summary', open); if (s) s.focus(); }
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.more')) closeMore(null); });
+
   /* ── Formularze: walidacja po polsku + wysyłka (Formspree) ──────────────── */
   const show = (el, kind, msg) => {
     el.hidden = false;

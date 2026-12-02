@@ -1,8 +1,10 @@
 import { icon, img } from '../lib/h.mjs';
 import { site } from '../data/site.mjs';
-import { steel as t, machines, form, quote } from '../data/content.mjs';
+import { steel as t, machines, form } from '../data/content.mjs';
 import { business, breadcrumbs, video } from '../data/jsonld.mjs';
-import { secHead, btn, videoFacade, quoteForm, pressSvg } from '../components/parts.mjs';
+import { secHead, btn, videoFacade, quoteForm, pressSvg, readMore, leadHtml } from '../components/parts.mjs';
+
+const hasNumber = (v) => /\d/.test(v);
 
 const product = (ctx, m, i) => {
   const [main, ...rest] = m.images;
@@ -23,13 +25,12 @@ const product = (ctx, m, i) => {
   <div class="product__copy reveal">
     <p class="eyebrow">${m.tag}</p>
     <h3 class="product__title" id="${m.id}-h"><span class="product__code">${m.code}</span><span class="sr-only">: </span><span class="product__name">${m.title}</span></h3>
-    <p class="product__text">${m.text}</p>
-    <dl class="product__specs">
-      ${m.specs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
+    <dl class="product__stats">
+      ${m.specs.map(([k, v]) => `<div class="${hasNumber(v) ? '' : 'is-text'}"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
     </dl>
+    ${readMore('Opis', `<p>${m.text}</p>`, 'product__more')}
     <div class="btn-row">
       ${btn('#quote', m.cta, { attrs: `data-prefill="${m.code}"` })}
-      ${btn('tel:' + site.phoneHref, site.phone, { kind: 'ghost', ico: 'phone' })}
     </div>
   </div>
 </article>`;
@@ -51,11 +52,10 @@ export default {
   <div class="container container--narrow page-hero__inner">
     <p class="eyebrow reveal">${t.hero.eyebrow}</p>
     <h1 class="page-hero__title reveal" id="steel-title">${t.hero.title}</h1>
-    <p class="lead reveal">${t.hero.lead}</p>
+    <div class="reveal">${leadHtml(t.hero.lead)}</div>
     <div class="btn-row btn-row--center reveal">
       ${btn('#quote', 'Zapytaj o wycenę maszyny', { size: 'lg' })}
       ${btn(ctx.href('udrp-1/'), 'Zobacz flagowe UDRP-1', { kind: 'ghost', size: 'lg' })}
-      ${btn('tel:' + site.phoneHref, site.phone, { kind: 'ghost', size: 'lg', ico: 'phone' })}
     </div>
     <nav class="chips reveal" aria-label="Modele maszyn">
       ${machines.map((m) => `<a class="chip" href="#${m.id}">${m.code}</a>`).join('')}
@@ -85,15 +85,14 @@ export default {
       <div class="custom__copy">
         <p class="eyebrow">${t.custom.eyebrow}</p>
         <h2 class="h2" id="custom-h">${t.custom.title}</h2>
-        <p class="lead">${t.custom.text}</p>
+        ${leadHtml(t.custom.lead)}
+        <ul class="custom__list">
+          ${t.custom.bullets.map((b) => `<li>${icon('check')}<span>${b}</span></li>`).join('')}
+        </ul>
         <div class="btn-row">
           ${btn('#quote', 'Skonsultuj projekt maszyny na zamówienie', { kind: 'light' })}
-          ${btn(ctx.href('udrp-1/'), 'Zobacz flagowe UDRP-1', { kind: 'outline-light' })}
         </div>
       </div>
-      <ul class="custom__list">
-        ${t.custom.bullets.map((b) => `<li>${icon('check')}<span>${b}</span></li>`).join('')}
-      </ul>
     </div>
   </div>
 </section>

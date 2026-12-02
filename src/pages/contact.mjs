@@ -1,8 +1,8 @@
 import { icon } from '../lib/h.mjs';
 import { site, mapsLink } from '../data/site.mjs';
-import { contact as t, form } from '../data/content.mjs';
+import { contact as t, footer as footerText } from '../data/content.mjs';
 import { business, breadcrumbs } from '../data/jsonld.mjs';
-import { btn, mapFacade, quoteForm } from '../components/parts.mjs';
+import { btn, mapFacade, quoteForm, leadHtml } from '../components/parts.mjs';
 
 export default {
   id: 'contact',
@@ -16,7 +16,7 @@ export default {
   <div class="container container--narrow page-hero__inner">
     <p class="eyebrow reveal">${t.hero.eyebrow}</p>
     <h1 class="page-hero__title reveal" id="contact-title">${t.hero.title}</h1>
-    <p class="lead reveal">${t.hero.lead}</p>
+    <div class="reveal">${leadHtml(t.hero.lead)}</div>
     <div class="btn-row btn-row--center reveal">
       ${btn('tel:' + site.phoneHref, site.phone, { size: 'lg', ico: 'phone' })}
       ${btn('mailto:' + site.email, site.email, { kind: 'ghost', size: 'lg', ico: 'mail' })}
@@ -26,33 +26,28 @@ export default {
 
 <section class="section section--tight">
   <div class="container container--wide">
-    <div class="info-cards">
-      <article class="info-card reveal">
-        <span class="info-card__icon">${icon('pin')}</span>
+    <div class="facts-grid">
+      <div class="fact reveal">
+        <span class="fact__icon">${icon('pin')}</span>
         <h2>Dane rejestrowe i adres zakładu</h2>
-        <dl>
-          <div><dt>Mega-Tech</dt><dd>${site.legalName}</dd></div>
-          <div><dt>Adres</dt><dd>${site.street}<br>${site.zip} ${site.city}, ${site.country}</dd></div>
-          <div class="two"><dt>NIP</dt><dd>${site.nip}</dd><dt>Rok założenia</dt><dd>${site.founded}</dd></div>
-        </dl>
-      </article>
-      <article class="info-card reveal" style="--d:80ms">
-        <span class="info-card__icon">${icon('phone')}</span>
+        <address>
+          <strong>${site.legalName}</strong><br>
+          ${site.street}<br>${site.zip} ${site.city}, ${site.country}
+        </address>
+        <p class="muted">NIP: ${site.nip} • Rok założenia: ${site.founded}</p>
+      </div>
+      <div class="fact reveal" style="--d:80ms">
+        <span class="fact__icon">${icon('phone')}</span>
         <h2>Kontakt telefoniczny i e-mail</h2>
-        <dl>
-          <div><dt>Telefon</dt><dd><a href="tel:${site.phoneHref}">${site.phone}</a></dd></div>
-          <div><dt>E-mail</dt><dd><a href="mailto:${site.email}">${site.email}</a></dd></div>
-          <div><dt>YouTube</dt><dd><a href="${site.youtube}" target="_blank" rel="noopener noreferrer">YouTube @megatech3332</a></dd></div>
-        </dl>
-      </article>
-      <article class="info-card reveal" style="--d:160ms">
-        <span class="info-card__icon">${icon('clock')}</span>
+        <p><a href="tel:${site.phoneHref}">${site.phone}</a><br><a href="mailto:${site.email}">${site.email}</a></p>
+        <p class="muted"><a href="${site.youtube}" target="_blank" rel="noopener noreferrer">YouTube @megatech3332</a></p>
+      </div>
+      <div class="fact reveal" style="--d:160ms">
+        <span class="fact__icon">${icon('clock')}</span>
         <h2>Godziny pracy i obsługa eksportu</h2>
-        <dl>
-          <div><dt>Godziny otwarcia</dt><dd>Poniedziałek–Piątek: 08:00–16:00</dd></div>
-          <div><dt>Dostawy</dt><dd>${t.hoursNote}</dd></div>
-        </dl>
-      </article>
+        <p>Poniedziałek–Piątek: 08:00–16:00</p>
+        <p class="muted">${t.hoursNote} ${footerText.contactNote}</p>
+      </div>
     </div>
   </div>
 </section>
@@ -67,10 +62,8 @@ export default {
     </div>
     <div class="contact-split__form reveal">
       <h2 class="h2 h2--left" id="quote-h">${t.formHead.title}</h2>
-      <p class="lead lead--left">${t.formHead.lead}</p>
+      ${leadHtml(t.formHead.lead, 'lead--left')}
       <div class="quote__card">
-        <h3 class="form__title">${form.title}</h3>
-        <p class="form__lead">${form.lead}</p>
         ${quoteForm(ctx, { id: 'q-contact', subject: 0 })}
       </div>
     </div>

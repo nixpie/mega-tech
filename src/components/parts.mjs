@@ -2,12 +2,21 @@ import { esc, icon, img } from '../lib/h.mjs';
 import { site, mapsLink, mapsEmbed } from '../data/site.mjs';
 import { form as formText, videos } from '../data/content.mjs';
 
+/** Zdanie pod nagłówkiem: tekst lub { head, rest } – „rest” rozwija się po kliknięciu „Więcej”. */
+export const leadHtml = (lead, cls = '') => {
+  if (!lead) return '';
+  if (typeof lead === 'string') return `<p class="lead${cls ? ' ' + cls : ''}">${lead}</p>`;
+  return `<p class="lead${cls ? ' ' + cls : ''}">${lead.head}</p>${
+    lead.rest ? `<details class="lead-more"><summary><span>Więcej</span>${icon('chevron')}</summary><p>${lead.rest}</p></details>` : ''
+  }`;
+};
+
 /** Nagłówek sekcji: wyśrodkowany (domyślnie) albo do lewej. */
 export const secHead = ({ eyebrow = '', title, lead = '', align = 'center', h = 2, dark = false, id = '' }) => `
 <header class="sec-head sec-head--${align}${dark ? ' on-dark' : ''} reveal">
   ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ''}
   <h${h} class="h2"${id ? ` id="${id}"` : ''}>${title}</h${h}>
-  ${lead ? `<p class="lead">${lead}</p>` : ''}
+  ${leadHtml(lead)}
 </header>`;
 
 /** Przycisk / link-przycisk. */
@@ -16,6 +25,27 @@ export const btn = (href, label, { kind = 'primary', size = '', ext = false, att
 
 export const linkArrow = (href, label, { ext = false, cls = '' } = {}) =>
   `<a class="link-arrow${cls ? ' ' + cls : ''}" href="${href}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}><span>${label}</span>${icon('chevron')}</a>`;
+
+/** „+” w rogu karty: otwiera pełny opis jako nakładkę na karcie (czysty HTML <details>, bez JS). */
+export const moreBtn = (label, body) => `
+<details class="more" name="more">
+  <summary aria-label="Więcej: ${esc(label)}"><span class="more__icon" aria-hidden="true"></span></summary>
+  <div class="more__panel">${body}</div>
+</details>`;
+
+/** Mały, dyskretny link „Opis ▾” rozwijający tekst pod spodem. */
+export const readMore = (summary, body, cls = '') => `
+<details class="readmore${cls ? ' ' + cls : ''}">
+  <summary><span>${summary}</span>${icon('chevron')}</summary>
+  <div class="readmore__body">${body}</div>
+</details>`;
+
+/** Akordeon (FAQ, parametry techniczne). */
+export const acc = (title, body, { name = '', big = false } = {}) => `
+<details class="acc${big ? ' acc--big' : ''}"${name ? ` name="${name}"` : ''}>
+  <summary><span>${title}</span><span class="acc__plus" aria-hidden="true">${icon('plus')}</span></summary>
+  <div class="acc__body">${body}</div>
+</details>`;
 
 /** Karuzela z przewijaniem (scroll-snap) i przyciskami. */
 export const shelf = ({ label, items, cls = '' }) => `
@@ -40,7 +70,7 @@ export const videoFacade = (ctx, key, { cls = '' } = {}) => {
     <span class="video__play" aria-hidden="true">${icon('play')}</span>
     <span class="video__badge" aria-hidden="true">${Math.floor(v.seconds / 60)}:${String(v.seconds % 60).padStart(2, '0')}</span>
   </a>
-  <figcaption class="video__cap">${esc(v.title)} <span>· po kliknięciu film zostanie załadowany z YouTube</span></figcaption>
+  <figcaption class="video__cap">Film z YouTube – załaduje się po kliknięciu.</figcaption>
 </figure>`;
 };
 
@@ -81,7 +111,7 @@ export const quoteForm = (ctx, { id, subject = 0, dark = false }) => {
   </div>
   <div class="field">
     <label for="${f('message')}">Treść zapytania <b aria-hidden="true">*</b></label>
-    <textarea id="${f('message')}" name="message" rows="5" required placeholder="Np. proszę o ofertę cenową i termin realizacji dla stanowiska UDRP-1 (DHP 800×600 mm)..."></textarea>
+    <textarea id="${f('message')}" name="message" rows="4" required placeholder="Np. proszę o ofertę cenową i termin realizacji dla stanowiska UDRP-1 (DHP 800×600 mm)..."></textarea>
   </div>
   <div class="form__foot">
     <button class="btn btn--primary btn--lg" type="submit"><span>Wyślij zapytanie o wycenę</span></button>

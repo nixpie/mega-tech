@@ -26,6 +26,7 @@ function fixText(t, plain) {
     .replace(/ - /g, ' – ')                                                        // myślnik zamiast dywizu
     .replace(/(\d) (kW|V|bar|dB|mm|kg|Hz|A|m|h)(?![\p{L}\d])/gu, `$1${NB}$2`)      // liczba + jednostka
     .replace(/(Ø) (\d)/g, `$1${NB}$2`)
+    .replace(/\b(SIL|Kat\.|Cat\.|PLe|HL|C32) ?(\d)/g, (m, a, b) => `${a}${NB}${b}`) // „SIL 3”, „Kat. 4” nie łamią się
     .replace(/(\d) × (\d)/g, `$1${NB}×${NB}$2`)
     .replace(/\+48 (\d{3}) (\d{3}) (\d{3})/g, `+48${NB}$1${NB}$2${NB}$3`)         // numer telefonu
     .replace(/(\d{3}) (\d{3}) (\d{2}) (\d{2})(?!\d)/g, `$1${NB}$2${NB}$3${NB}$4`) // NIP

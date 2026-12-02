@@ -15,7 +15,6 @@ export const header = (ctx) => {
     </a>
     <nav class="nav__links" aria-label="Główna nawigacja">${nav.map((n) => link(n, 'nav__link')).join('')}</nav>
     <div class="nav__actions">
-      <a class="nav__phone" href="tel:${site.phoneHref}">${icon('phone')}<span>${site.phone}</span></a>
       ${btn(ctx.href('udrp-1/') + '#quote', 'Zapytaj o wycenę', { size: 'sm', attrs: 'data-nav-cta' })}
       <a class="nav__icon nav__call" href="tel:${site.phoneHref}" aria-label="Zadzwoń: ${site.phone}">${icon('phone')}</a>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Otwórz menu"><span></span><span></span></button>
@@ -39,41 +38,32 @@ export const header = (ctx) => {
 export const footer = (ctx) => `
 <footer class="footer">
   <div class="container container--wide">
-    <div class="footer__grid">
+    <div class="footer__top">
       <div class="footer__brand">
         <a href="${ctx.href('')}" aria-label="Mega-Tech – strona główna"><img src="${ctx.asset('brand/mega-tech-logo.svg')}" alt="Mega-Tech" width="106" height="34" loading="lazy"></a>
         <p>${footerText.about}</p>
-        <p class="badge">${icon('check')}<span>${footerText.badge}</span></p>
       </div>
-      <nav class="footer__col" aria-label="Oferta i strony">
-        <h2 class="footer__h">Oferta i strony</h2>
-        <ul>
-          <li><a href="${ctx.href('')}">Start</a></li>
-          ${nav.map((n) => `<li><a href="${ctx.href(n.path)}">${n.label}</a></li>`).join('')}
-          <li><a href="${site.youtube}" target="_blank" rel="noopener noreferrer">YouTube @megatech3332</a></li>
-        </ul>
+      <nav class="footer__nav" aria-label="Oferta i strony">
+        <a href="${ctx.href('')}">Start</a>
+        ${nav.map((n) => `<a href="${ctx.href(n.path)}">${n.label}</a>`).join('')}
+        <a href="${site.youtube}" target="_blank" rel="noopener noreferrer">YouTube @megatech3332</a>
       </nav>
-      <div class="footer__col">
-        <h2 class="footer__h">Kontakt bezpośredni</h2>
-        <ul>
-          <li><a class="strong" href="tel:${site.phoneHref}">${site.phone}</a></li>
-          <li><a href="mailto:${site.email}">${site.email}</a></li>
-          <li>Godziny pracy: ${site.hours}</li>
-          <li class="small">${footerText.contactNote}</li>
-        </ul>
-      </div>
-      <div class="footer__col">
-        <h2 class="footer__h">Dane rejestrowe</h2>
-        <address>
-          <strong>${site.legalName}</strong><br>
-          ${site.street}<br>${site.zip} ${site.city}, ${site.country}<br>
-          <span class="mono">NIP: ${site.nip}</span>
-        </address>
-      </div>
+    </div>
+    <div class="footer__data">
+      <address>
+        <strong>${site.legalName}</strong><br>
+        ${site.street}, ${site.zip} ${site.city}, ${site.country}<br>
+        NIP: ${site.nip}
+      </address>
+      <p>
+        <a class="strong" href="tel:${site.phoneHref}">${site.phone}</a><br>
+        <a href="mailto:${site.email}">${site.email}</a><br>
+        Godziny pracy: ${site.hours}
+      </p>
     </div>
     <div class="footer__legal">
       <p>&copy; ${site.founded}–${site.year} ${site.legalName}. Wszelkie prawa zastrzeżone.</p>
-      <p>${site.zip} ${site.city} &bull; NIP: ${site.nip}</p>
+      <p>${footerText.contactNote}</p>
     </div>
   </div>
 </footer>`;
