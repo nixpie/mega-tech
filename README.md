@@ -85,13 +85,20 @@ npm run build:prod   # tryb produkcyjny (indeksowanie, sitemap, canonical)
 
 ## Jakość
 
-Sprawdzone automatycznie w Edge (puppeteer, axe-core, Lighthouse): 40 testów zachowania (menu, karuzele, akordeony, FAQ,
-wideo, formularz, ilość tekstu) i 14 testów sekcji „5 filarów” (przypięcie, kolejność kroków, zmiana rozmiaru okna,
-`prefers-reduced-motion`, telefon, bez JS), **0 naruszeń dostępności (WCAG 2.1 AA)** na wszystkich stronach,
-brak poziomego przewijania na 390 / 820 / 1440 px, brak błędów w konsoli i zewnętrznych zapytań przy wejściu.
-Wydajność i dostępność mierzy Lighthouse (symulowany telefon): strona główna 91–97 punktów wydajności w dwóch pomiarach (poprzednia wersja: 81; transfer 303 KB zamiast 345 KB), strona UDRP-1 79–83 (jest cięższa: 568 KB), dostępność i najlepsze praktyki **100** na obu, CLS 0. Wyniki wydajności różnią się o kilka punktów między pomiarami. Wynik SEO (66) jest niższy tylko dlatego, że wersja pokazowa ma celowo `noindex`.
-Obsługa `prefers-reduced-motion` (bez ruchu przestrzennego, ale z czytelnymi zmianami stanu), `prefers-reduced-transparency`
-i `prefers-contrast`, nawigacja klawiaturą, polska typografia (twarde spacje po jednoliterowych spójnikach i przed jednostkami).
+Sprawdzone automatycznie (puppeteer, Playwright, axe-core, Lighthouse) w **Edge i Chrome (Blink), Firefoksie (Gecko) i WebKit (silnik Safari)**:
+40 testów zachowania (menu, karuzele, akordeony, FAQ, wideo, formularz, ilość tekstu), 14 testów sekcji „5 filarów”
+(przypięcie, kolejność kroków, zmiana rozmiaru okna, `prefers-reduced-motion`, telefon, bez JS), 36 kontroli w Firefoksie i WebKit,
+15 testów regresji (kotwice, 320 px, tryb wysokiego kontrastu, cele dotyku, awaria skryptu, klawiatura),
+**0 naruszeń dostępności (WCAG 2.1 AA)** na wszystkich stronach, brak poziomego przewijania od 320 do 2560 px,
+brak błędów w konsoli i zewnętrznych zapytań przy wejściu. Przypięta sekcja mieści się w oknach od 960×640 do 2560×1440.
+Wydajność i dostępność mierzy Lighthouse (symulowany telefon): strona główna 86–97 punktów wydajności w czterech pomiarach
+(poprzednia wersja: 81; transfer 303 KB zamiast 345 KB), strona UDRP-1 79–83 (jest cięższa: 568 KB), dostępność i najlepsze praktyki **100**
+na obu, CLS 0. Wyniki wydajności różnią się o kilka punktów między pomiarami. Wynik SEO (66) jest niższy tylko dlatego, że wersja
+pokazowa ma celowo `noindex`; po przełączeniu na wersję produkcyjną (`PREVIEW=0`) Lighthouse SEO wynosi 100.
+Dostępność wykracza poza testy automatyczne: `prefers-reduced-motion` (bez ruchu przestrzennego, ale z czytelnymi zmianami stanu),
+`prefers-reduced-transparency`, `prefers-contrast`, **tryb wymuszonych kolorów (Windows High Contrast)** z widocznym logo i przyciskami,
+cele dotyku min. 24 px (przełączniki „Opis” i „Więcej” mają obszar kliknięcia 44 px), nawigacja klawiaturą bez utraty fokusu,
+polska typografia (twarde spacje po jednoliterowych spójnikach i przed jednostkami).
 
 ## Zmiany względem poprzedniej wersji
 

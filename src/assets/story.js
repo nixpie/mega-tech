@@ -69,8 +69,26 @@ if (section) {
     };
   });
 
+  // Przypięcie dodaje do dokumentu kilka ekranów wysokości, a każde odświeżenie ScrollTrigger przywraca pozycję przewijania,
+  // co potrafi anulować natywne przejście do kotwicy (/#dane) przy wczytaniu strony. Po ustabilizowaniu układu
+  // powtarzamy je sami, ale tylko wtedy, gdy użytkownik jeszcze niczego nie przewijał.
+  let userMoved = false;
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach((ev) => addEventListener(ev, () => { userMoved = true; }, { passive: true, once: true }));
+  const hash = location.hash.length > 1 ? location.hash.slice(1) : '';
+  const jumpToHash = () => {
+    if (!hash || userMoved) return;
+    let id = hash;
+    try { id = decodeURIComponent(hash); } catch (e) { /* zostaje surowy identyfikator */ }
+    const target = document.getElementById(id);
+    if (!target) return;
+    const root = document.documentElement;
+    const prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto'; // bez animacji, żeby nie było „lotu” przez przypiętą sekcję
+    target.scrollIntoView();
+    root.style.scrollBehavior = prev;
+  };
+  const settle = () => { ScrollTrigger.refresh(); jumpToHash(); };
   // po załadowaniu fontów i obrazów układ się przesuwa: przelicz pozycje wyzwalaczy
-  const refresh = () => ScrollTrigger.refresh();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
-  addEventListener('load', refresh, { once: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle); else addEventListener('load', settle, { once: true });
+  addEventListener('load', () => { ScrollTrigger.refresh(); }, { once: true });
 }

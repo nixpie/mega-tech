@@ -174,7 +174,7 @@ h1, h2, h3 { text-wrap: balance; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .btn-row--center { justify-content: center; }
 
-.link-arrow { display: inline-flex; align-items: center; gap: 2px; color: var(--brand-700); font-size: 1.0625rem; font-weight: 500; }
+.link-arrow { display: inline-flex; align-items: center; gap: 2px; padding-block: 9px; margin-block: -9px; color: var(--brand-700); font-size: 1.0625rem; font-weight: 500; }
 .link-arrow .ico { width: 1.15em; height: 1.15em; transition: transform 0.3s var(--ease); }
 .link-arrow.on-dark { color: var(--brand); }
 @media (hover: hover) {
@@ -190,6 +190,8 @@ h1, h2, h3 { text-wrap: balance; }
   color: var(--brand-700); transition: color 0.2s;
 }
 .readmore > summary { color: var(--ink-3); }
+/* obszar kliknięcia przełączników i linków ma co najmniej 44 px wysokości (padding), a układ się nie zmienia (ujemny margines) */
+.lead-more > summary, .readmore > summary { padding-block: 11px; margin-block: -11px; }
 .lead-more > summary .ico, .readmore > summary .ico { width: 1.1em; height: 1.1em; rotate: 90deg; transition: rotate 0.35s var(--ease); }
 .lead-more[open] > summary .ico, .readmore[open] > summary .ico { rotate: -90deg; }
 @media (hover: hover) { .readmore > summary:hover { color: var(--ink); } .lead-more > summary:hover span, .readmore > summary:hover span { text-decoration: underline; text-underline-offset: 3px; } }
@@ -382,10 +384,11 @@ html:not(.js) .menu[hidden] { display: block; position: static; opacity: 1; tran
 .specs { overflow: clip; }
 .specs__grid { display: grid; gap: clamp(36px, 5vw, 72px); align-items: center; }
 @media (min-width: 960px) { .specs__grid { grid-template-columns: 1.05fr 0.95fr; } }
+.specs__copy { min-width: 0; } /* bez tego nieułamywalna wartość na liście rozpycha kolumnę przy 320 px */
 .specs__copy .h2 { margin-bottom: 18px; font-size: clamp(2rem, 1.2rem + 2.8vw, 3.4rem); }
 .specs__copy .lead { color: #a1a1a6; max-width: 40ch; }
 .specs__list { margin-top: 32px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
-.specs__list > div { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 15px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+.specs__list > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px; padding: 15px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
 .specs__list dt { font-size: 0.9375rem; color: #a1a1a6; }
 .specs__list dd { font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem); font-weight: 600; letter-spacing: -0.01em; text-align: right; color: #f5f5f7; font-variant-numeric: tabular-nums; }
 .specs .btn-row { margin-top: 36px; }
@@ -583,7 +586,8 @@ html.js .shelf__ctrl { display: flex; }
 .footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px 48px; }
 .footer__brand img { height: 34px; width: auto; }
 .footer__brand p { margin-top: 14px; max-width: 40ch; }
-.footer__nav { display: flex; flex-wrap: wrap; gap: 12px 28px; align-content: flex-start; font-size: 0.9375rem; color: var(--ink-2); }
+.footer__nav { display: flex; flex-wrap: wrap; gap: 0 28px; align-content: flex-start; font-size: 0.9375rem; color: var(--ink-2); }
+.footer__nav a { padding-block: 10px; }
 .footer__data { display: grid; gap: 22px 56px; margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); line-height: 1.6; }
 @media (min-width: 700px) { .footer__data { grid-template-columns: repeat(2, auto); justify-content: start; } }
 .footer__data strong, .footer a.strong { color: var(--ink); font-weight: 600; }
@@ -633,4 +637,20 @@ html.js .shelf__ctrl { display: flex; }
   .field input, .field select, .field textarea { border-color: #1d1d1f; }
   .btn--ghost { box-shadow: inset 0 0 0 1.5px var(--ink); }
   .specs__list dt, .specs__copy .lead, .section--dark .lead-more > p, .cta-panel .lead, .custom .lead { color: #e5e5ea; }
+}
+
+/* tryb wymuszonych kolorów (Windows High Contrast): tła są odrzucane, więc kształty muszą mieć obramowanie */
+@media (forced-colors: active) {
+  /* logo ma czarne litery: na wymuszonym ciemnym tle zniknęłoby, więc dostaje jasną podkładkę */
+  .nav__logo img, .footer__brand img { forced-color-adjust: none; background: #fff; padding: 3px 6px; border-radius: 6px; }
+  .btn { border: 2px solid ButtonText; }
+  .btn--primary { border-color: Highlight; }
+  .nav__toggle span { forced-color-adjust: none; background: ButtonText; }
+  .nav__link[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+  .acc__plus, .shelf__btn { border: 1px solid ButtonText; }
+  .chip, .tile, .slide, .quote__card, .dims, .product, .cta-panel, .custom { border: 1px solid CanvasText; }
+  .story__dots li { forced-color-adjust: none; background: ButtonText; }
+  .story__dots li.is-active { background: Highlight; }
+  .map__pin { forced-color-adjust: none; }
+  .video__play { border: 2px solid ButtonText; }
 }
