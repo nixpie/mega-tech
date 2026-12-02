@@ -1,0 +1,18 @@
+{
+  "name": "mega-tech-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mega-Tech – statyczna strona producenta maszyn (UDRP-1, obróbka stali). Jamstack: źródła w src/, gotowa strona w docs/.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:prod": "PREVIEW=0 node build.mjs",
+    "serve": "npx --yes serve docs -l 4173"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

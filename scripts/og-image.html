@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- Źródło obrazu udostępniania (Open Graph) 1200×630.
+     Renderuj w Chromium/Edge:  msedge --headless=new --window-size=1200,630 --screenshot=og.png file:///.../scripts/og-image.html
+     i zapisz jako src/public/assets/og-image.jpg -->
+<html lang="pl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Inter";src:url("../src/public/assets/fonts/inter-var.woff2") format("woff2");font-weight:400 700}
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;overflow:hidden;background:#f5f5f7;font-family:"Inter",sans-serif;color:#1d1d1f}
+.card{position:relative;width:1200px;height:630px;overflow:hidden;background:linear-gradient(135deg,#fbfbfd 0%,#eef1f4 100%)}
+.glow{position:absolute;right:-60px;top:-20px;width:760px;height:760px;background:radial-gradient(closest-side,rgba(74,164,194,.34),transparent 70%)}
+.logo{position:absolute;left:72px;top:64px;height:58px}
+.copy{position:absolute;left:72px;top:176px;width:600px}
+.name{font-size:170px;font-weight:700;letter-spacing:-.05em;line-height:.9}
+.sub{margin-top:26px;font-size:37px;line-height:1.16;font-weight:600;letter-spacing:-.03em;color:#6e6e73;max-width:560px}
+.pills{position:absolute;left:72px;bottom:58px;display:flex;gap:10px}
+.pills span{padding:10px 17px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.1);font-size:19.5px;white-space:nowrap;font-weight:600;color:#1d1d1f}
+.pills span:first-child{background:#1a7a99;color:#fff;box-shadow:none}
+.machine{position:absolute;right:34px;bottom:36px;height:536px;filter:drop-shadow(0 30px 34px rgba(0,0,0,.22))}
+.floor{position:absolute;right:74px;bottom:34px;width:380px;height:32px;background:radial-gradient(ellipse at center,rgba(0,0,0,.34),transparent 68%);filter:blur(8px)}
+</style></head>
+<body><div class="card">
+<div class="glow"></div>
+<img class="logo" src="../src/public/assets/brand/mega-tech-logo.svg" alt="">
+<div class="copy"><div class="name">UDRP-1</div><div class="sub">Regeneracja półpalet Düsseldorf (DHP&nbsp;800×600)</div></div>
+<div class="pills"><span>Produkcja w Pile od 1999 r.</span><span>Dostawa w całej UE</span><span>Wycena w 24 h</span></div>
+<div class="floor"></div>
+<img class="machine" src="../src/public/assets/img/udrp1-hero-1245.webp" alt="">
+</div></body></html>
